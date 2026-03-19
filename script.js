@@ -50,6 +50,27 @@ async function carregarDetalhesPedido(pedido) {
         const tbodyItens = document.getElementById('lista-itens');
         tbodyItens.innerHTML = ''; // Limpa a tabela
 
+        // Para cada item, buscar o nome do Produto correspondente
+        for (const item of itens) {
+            const idProduto = item.produto || item.idProduto;
+            let nomeProduto = `Produto ${idProduto}`; // Fallback (plano B) caso a API falhe
+
+            if (idProduto) {
+                const resProduto = await fetch(`${API_URL}/Produtos/${idProduto}`);
+                const produto = await resProduto.json();
+                nomeProduto = produto.nome || produto.descricao || nomeProduto;
+            }
+
+            // Cria a linha na tabela
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${nomeProduto}</td>
+                <td>${item.quantidade || item.qtd || 1}</td>
+                <td>${item.valor || 0.00}</td>
+            `;
+            tbodyItens.appendChild(tr);
+        }
+
     } catch (erro) {
         console.error("Erro ao carregar detalhes:", erro);
     }
