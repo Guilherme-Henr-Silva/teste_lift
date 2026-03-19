@@ -25,3 +25,35 @@ async function carregarPedidos() {
         document.getElementById('lista-pedidos').innerHTML = 'Erro ao carregar os pedidos.';
     }
 }
+
+// Função para buscar os detalhes do pedido clicado
+async function carregarDetalhesPedido(pedido) {
+    // Mostra o painel de detalhes e preenche o ID
+    document.getElementById('detalhes-pedido').classList.remove('hidden');
+    document.getElementById('display-id-pedido').innerText = `#${pedido.id}`;
+    document.getElementById('display-nome-cliente').innerText = 'Carregando...';
+    document.getElementById('lista-itens').innerHTML = '<tr><td colspan="3">Carregando itens...</td></tr>';
+
+    try {
+        // Buscar informações do Cliente
+        const idCliente = pedido.cliente || pedido.idCliente; 
+        if (idCliente) {
+            const resCliente = await fetch(`${API_URL}/Clientes/${idCliente}`);
+            const cliente = await resCliente.json();
+            document.getElementById('display-nome-cliente').innerText = cliente.nome || 'Nome não informado';
+        }
+
+        // Buscar Itens do Pedido
+        const resItens = await fetch(`${API_URL}/ItensPedido/${pedido.id}`);
+        const itens = await resItens.json();
+
+        const tbodyItens = document.getElementById('lista-itens');
+        tbodyItens.innerHTML = ''; // Limpa a tabela
+
+    } catch (erro) {
+        console.error("Erro ao carregar detalhes:", erro);
+    }
+}
+
+// Inicia a aplicação carregando os pedidos assim que o arquivo é lido
+carregarPedidos();
