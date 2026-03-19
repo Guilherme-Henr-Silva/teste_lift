@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Lift - Gestão de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Gestão de Pedidos</h1>
+
+    <div class="container">
+        <div class="painel">
+            <h2>Lista de Pedidos</h2>
+            <div id="lista-pedidos">Carregando pedidos...</div>
+        </div>
+
+        <div class="painel hidden" id="detalhes-pedido">
+            <h2>Detalhes do Pedido <span id="display-id-pedido"></span></h2>
+            <p><strong>Cliente:</strong> <span id="display-nome-cliente">Carregando...</span></p>
+            
+            <h3>Itens do Pedido</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Valor (R$)</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-itens">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
